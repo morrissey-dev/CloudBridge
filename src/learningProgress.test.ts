@@ -5,6 +5,7 @@ import test from "node:test"
 import { az900ExamQuestions } from "./az900Exam.ts"
 
 import {
+  createEmptyModuleProgress,
   learningProgressStorageKey,
   normalizeLearningProgress,
   readLearningProgress,
