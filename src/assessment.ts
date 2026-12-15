@@ -138,7 +138,7 @@ export function shuffleItems<T>(
 
 /** Exam composition for the 25–30 / 35–40 / 30–35 percent AZ-900 domains.
  * A 45-question pool uses 13 / 18 / 14 respectively. Five disjoint pools
- * need 65 / 90 / 70; the present bank provides 82 / 94 / 70.
+ * need 65 / 90 / 70; the present bank provides 82 / 112 / 70.
  */
 const targetDistribution = [
   { category: "Cloud concepts", share: 13 },

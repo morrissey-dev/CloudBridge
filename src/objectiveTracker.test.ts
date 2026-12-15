@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { sourceLearningObjectives } from "./learningObjectives.ts"
-import { createEmptyLearningProgress } from "./learningProgress.ts"
+import { createEmptyLearningProgress, createEmptyModuleProgress } from "./learningProgress.ts"
 import { scenarioQuestions } from "./scenarioQuestions.ts"
 import { recordScenarioAnswer } from "./scenarioProgress.ts"
 import {
@@ -42,4 +42,19 @@ test("confidence does not imply a completed lesson or a correct answer", () => {
   assert.equal(result.total, 63)
   assert.equal(result.objectivesWithScenarios, 63)
   assert.equal(result.objectivesWithMultipleScenarios, 14)
+})
+
+
+test("objective completion follows stable lesson IDs when numeric indexes are stale", () => {
+  const objective = sourceLearningObjectives.find((item) => item.id === "LO-001")!
+  const progress = createEmptyLearningProgress()
+  progress.modules[objective.moduleId] = {
+    ...createEmptyModuleProgress(),
+    currentLessonId: objective.lessonId,
+    completedLessonIds: [objective.lessonId],
+    currentLessonIndex: 9,
+    completedLessonIndexes: [9],
+  }
+
+  assert.equal(getObjectiveEvidence(objective.id, progress, {}).lessonCompleted, true)
 })

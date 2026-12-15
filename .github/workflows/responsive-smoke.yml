@@ -1,0 +1,33 @@
+name: Responsive smoke checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  viewport-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install exact project dependencies
+        run: npm ci
+      - name: Install temporary browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build production application
+        run: npm run build
+      - name: Check phone, tablet and desktop viewports
+        run: npm run test:responsive
+      - name: Upload viewport screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudbridge-responsive-smoke
+          path: artifacts/responsive-smoke/
+          if-no-files-found: warn
+          retention-days: 14

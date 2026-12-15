@@ -43,10 +43,10 @@ export const modules: CourseModule[] = [
     shortTitle: "Cloud concepts",
     description:
       "Understand what cloud computing is, how responsibilities and costs work, and why organizations choose cloud services.",
-    duration: "4 lessons · 28 concepts",
+    duration: "4 topics · 26 lessons",
     objectives: [
       "Define cloud computing and the consumption-based model.",
-      "Explain shared responsibility across IaaS, PaaS, and SaaS.",
+      "Explain shared responsibility across IaaS, PaaS, and SaaS, and describe serverless computing.",
       "Choose between public, private, hybrid, and multicloud models.",
       "Recognize Azure cost factors, tools, tags, and optimization options.",
       "Explain availability, scale, reliability, predictability, security, governance, manageability, and sustainability.",
@@ -78,6 +78,12 @@ export const modules: CourseModule[] = [
             "IaaS, PaaS, and SaaS responsibility",
             "IaaS gives the customer the most control and responsibility, including the operating system and installed software. PaaS shares more responsibility with the provider. SaaS places most platform and application responsibility with the provider, while the customer still manages data and access.",
             "With a rented empty shop you furnish and operate it yourself, like IaaS. A fitted market stall is like PaaS. A fully managed business service is like SaaS, but you still control your customers and records.",
+          ),
+          concept(
+            "az900-serverless-computing",
+            "Serverless computing",
+            "Serverless computing lets developers run code or workflows without provisioning or managing the underlying servers. The cloud provider manages the execution infrastructure, while the customer remains responsible for application logic, data, access, and monitoring.",
+            "A delivery company runs a small function when a new parcel record arrives. It focuses on the business logic instead of maintaining a server that waits for events.",
           ),
         ],
       },
@@ -245,7 +251,7 @@ export const modules: CourseModule[] = [
     shortTitle: "Azure architecture",
     description:
       "Learn how Azure is arranged physically around the world and how organizations structure resources, access, policy, and billing.",
-    duration: "2 lessons · 11 concepts",
+    duration: "2 topics · 11 lessons",
     objectives: [
       "Describe datacenters, regions, region pairs, sovereign regions, and availability zones.",
       "Distinguish zonal, zone-redundant, and non-regional services.",
@@ -352,10 +358,10 @@ export const modules: CourseModule[] = [
     shortTitle: "Azure services",
     description:
       "Compare the services used to run applications, connect systems, store data, and move existing workloads into Azure.",
-    duration: "6 lessons · 35 concepts",
+    duration: "6 topics · 37 lessons",
     objectives: [
       "Compare VMs, containers, Functions, App Service, AI, ML, and IoT services.",
-      "Choose VM scale, availability, sizing, disks, operating systems, and networking.",
+      "Compare virtual machine options, including Azure Virtual Desktop, scale sets, availability sets, sizing, and required resources.",
       "Explain virtual networks, VPN Gateway, ExpressRoute, DNS, and basic access.",
       "Compare storage services, account types, tiers, and redundancy.",
       "Choose AzCopy, Storage Explorer, File Sync, Azure Migrate, or Data Box.",
@@ -387,6 +393,12 @@ export const modules: CourseModule[] = [
             "Availability Sets",
             "Availability Sets spread VMs across fault domains, which separate shared failure points, and update domains, which separate planned maintenance groups.",
             "Two finance VMs are placed in different fault and update domains so one hardware issue or maintenance restart does not stop both.",
+          ),
+          concept(
+            "az900-azure-virtual-desktop",
+            "Azure Virtual Desktop",
+            "Azure Virtual Desktop is a desktop and application virtualization service that runs on Azure. It can publish full Windows desktops or individual applications to users on supported devices. Microsoft manages the supporting service infrastructure; customers manage their session-host resources, images, applications, identity, access, and user experience.",
+            "A regional organization gives staff access to a centrally managed Windows desktop and business applications from approved office or personal devices.",
           ),
           concept(
             "az900-azure-container-instances",

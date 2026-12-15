@@ -1,3 +1,5 @@
+import { modules, type Concept } from "./curriculum.ts"
+
 /**
  * Maps V1's zero-based, section-flattened lesson indexes to permanent lesson IDs.
  *
@@ -115,3 +117,81 @@ export const v1LessonIdCrosswalk: readonly V1LessonLocation[] = [
   { moduleId: "governance-security", lessonIndex: 29, lessonId: "az900-assess-secure-and-defend" },
   { moduleId: "governance-security", lessonIndex: 30, lessonId: "az900-secure-score-and-security-alerts" },
 ]
+
+
+export type LessonProgressSnapshot = Readonly<{
+  currentLessonId?: unknown
+  currentLessonIndex?: unknown
+  completedLessonIds?: unknown
+  completedLessonIndexes?: unknown
+}>
+
+export type ResolvedLessonProgress = Readonly<{
+  currentLessonId: string
+  currentLessonIndex: number
+  completedLessonIds: string[]
+  completedLessonIndexes: number[]
+}>
+
+export function getModuleLessons(moduleId: string): readonly Concept[] {
+  return modules.find((module) => module.id === moduleId)?.sections.flatMap(
+    (section) => section.concepts,
+  ) ?? []
+}
+
+/**
+ * Resolve saved lesson progress by permanent identity. Numeric positions are
+ * accepted only as a V1 migration input; once IDs exist, they are authoritative.
+ */
+export function resolveLessonProgress(
+  moduleId: string,
+  saved: LessonProgressSnapshot,
+  currentLessons: readonly Pick<Concept, "id">[] = getModuleLessons(moduleId),
+): ResolvedLessonProgress {
+  const indexById = new Map(currentLessons.map((lesson, index) => [lesson.id, index]))
+  const hasCurrentLessonId = Object.prototype.hasOwnProperty.call(saved, "currentLessonId")
+  const hasCompletedLessonIds = Object.prototype.hasOwnProperty.call(saved, "completedLessonIds")
+  const firstLessonId = currentLessons[0]?.id ?? ""
+
+  let currentLessonId = firstLessonId
+  if (hasCurrentLessonId) {
+    if (typeof saved.currentLessonId === "string" && indexById.has(saved.currentLessonId)) {
+      currentLessonId = saved.currentLessonId
+    }
+  } else {
+    const legacyIndex = Number.isInteger(saved.currentLessonIndex)
+      ? Number(saved.currentLessonIndex)
+      : 0
+    const legacyId = v1LessonIdCrosswalk.find(
+      (entry) => entry.moduleId === moduleId && entry.lessonIndex === legacyIndex,
+    )?.lessonId
+    if (legacyId && indexById.has(legacyId)) currentLessonId = legacyId
+  }
+
+  const legacyCompletedIds = Array.isArray(saved.completedLessonIndexes)
+    ? saved.completedLessonIndexes.flatMap((index) => {
+        if (!Number.isInteger(index)) return []
+        const lessonId = v1LessonIdCrosswalk.find(
+          (entry) => entry.moduleId === moduleId && entry.lessonIndex === index,
+        )?.lessonId
+        return lessonId ? [lessonId] : []
+      })
+    : []
+  const requestedCompletedIds = hasCompletedLessonIds
+    ? Array.isArray(saved.completedLessonIds)
+      ? saved.completedLessonIds.filter((id): id is string => typeof id === "string")
+      : []
+    : legacyCompletedIds
+
+  const completedLessonIds = [...new Set(requestedCompletedIds.filter((id) => indexById.has(id)))]
+    .sort((left, right) => indexById.get(left)! - indexById.get(right)!)
+  const completedLessonIndexes = completedLessonIds.map((id) => indexById.get(id)!)
+  const currentLessonIndex = indexById.get(currentLessonId) ?? 0
+
+  return {
+    currentLessonId,
+    currentLessonIndex,
+    completedLessonIds,
+    completedLessonIndexes,
+  }
+}

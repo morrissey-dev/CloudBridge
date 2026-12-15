@@ -111,61 +111,66 @@ const approvedLessonRegistry = [
   ["governance-security", "Secure Score and security alerts", "az900-secure-score-and-security-alerts"],
 ] as const
 
-test("curriculum has 103 complete, unique permanent lesson IDs", () => {
+const additionalOfficialLessons = [
+  ["cloud-concepts", "Serverless computing", "az900-serverless-computing"],
+  ["azure-services", "Azure Virtual Desktop", "az900-azure-virtual-desktop"],
+] as const
+const additionalOfficialLessonIds = new Set(additionalOfficialLessons.map((item) => item[2]))
+
+test("curriculum has 105 complete, unique permanent lesson IDs", () => {
   const lessons = modules.flatMap((module) =>
     module.sections.flatMap((section) => section.concepts),
   )
   const ids = lessons.map((lesson) => lesson.id)
 
-  assert.equal(lessons.length, 103)
+  assert.equal(lessons.length, 105)
   assert.ok(ids.every((id) => /^az900-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)))
   assert.equal(new Set(ids).size, ids.length)
 })
 
-test("permanent lesson IDs match the approved titles, modules, and original order", () => {
+test("original lesson identities remain unchanged and official gaps have new IDs", () => {
   const actualRegistry = modules.flatMap((module) =>
     module.sections.flatMap((section) =>
       section.concepts.map((lesson) => [module.id, lesson.title, lesson.id] as const),
     ),
   )
-
-  assert.deepEqual(actualRegistry, approvedLessonRegistry)
+  assert.deepEqual(
+    actualRegistry.filter(([, , id]) => !additionalOfficialLessonIds.has(id)),
+    approvedLessonRegistry,
+  )
+  assert.deepEqual(
+    actualRegistry.filter(([, , id]) => additionalOfficialLessonIds.has(id)),
+    additionalOfficialLessons,
+  )
 })
 
-test("V1 lesson-index crosswalk explicitly maps every original position", () => {
-  const actualCrosswalk = modules.flatMap((module) => {
-    let lessonIndex = 0
-
-    return module.sections.flatMap((section) =>
-      section.concepts.map((lesson) => {
-        const location = {
-          moduleId: module.id,
-          lessonIndex,
-          lessonId: lesson.id,
-        }
-        lessonIndex += 1
-        return location
-      }),
-    )
-  })
-
-  assert.equal(v1LessonIdCrosswalk.length, 103)
-  assert.deepEqual(v1LessonIdCrosswalk, actualCrosswalk)
-})
-
-test("the original four modules and lesson counts remain unchanged", () => {
-  const summary = modules.map((module) => ({
-    id: module.id,
-    lessonCount: module.sections.reduce(
-      (count, section) => count + section.concepts.length,
-      0,
-    ),
+test("V1 lesson-index crosswalk remains frozen and resolves every original lesson", () => {
+  const expectedCrosswalk = approvedLessonRegistry.map(([moduleId, , lessonId], index, registry) => ({
+    moduleId,
+    lessonIndex: registry.slice(0, index).filter(([previousModuleId]) => previousModuleId === moduleId).length,
+    lessonId,
   }))
 
-  assert.deepEqual(summary, [
-    { id: "cloud-concepts", lessonCount: 25 },
+  assert.equal(v1LessonIdCrosswalk.length, 103)
+  assert.deepEqual(v1LessonIdCrosswalk, expectedCrosswalk)
+  for (const entry of v1LessonIdCrosswalk) {
+    const currentModule = modules.find((module) => module.id === entry.moduleId)
+    assert.ok(
+      currentModule?.sections.flatMap((section) => section.concepts).some((lesson) => lesson.id === entry.lessonId),
+      entry.lessonId,
+    )
+  }
+})
+
+test("the four original modules retain their original lessons and only the two official gaps are added", () => {
+  const currentCounts = modules.map((module) => ({
+    id: module.id,
+    lessonCount: module.sections.reduce((count, section) => count + section.concepts.length, 0),
+  }))
+  assert.deepEqual(currentCounts, [
+    { id: "cloud-concepts", lessonCount: 26 },
     { id: "azure-architecture", lessonCount: 11 },
-    { id: "azure-services", lessonCount: 36 },
+    { id: "azure-services", lessonCount: 37 },
     { id: "governance-security", lessonCount: 31 },
   ])
 })

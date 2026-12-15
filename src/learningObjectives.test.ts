@@ -22,3 +22,14 @@ test("source document learning objectives are deduplicated and mapped to existin
   )
   assert.equal(sourceLearningObjectives.filter((objective) => objective.kind === "guided-practice").length, 1)
 })
+
+
+test("every source objective resolves to its permanent lesson ID", () => {
+  for (const objective of sourceLearningObjectives) {
+    const module = modules.find((item) => item.id === objective.moduleId)
+    const lesson = module?.sections.flatMap((section) => section.concepts)
+      .find((item) => item.id === objective.lessonId)
+    assert.ok(lesson, objective.id)
+    assert.equal(lesson.title, objective.lessonTitle, objective.id)
+  }
+})

@@ -56,7 +56,9 @@ test("lesson and knowledge-check progress survives storage round trips", () => {
     activeModuleId: "cloud-concepts",
     modules: {
       "cloud-concepts": {
+        currentLessonId: "az900-iaas-paas-saas-responsibility",
         currentLessonIndex: 3,
+        completedLessonIds: ["az900-cloud-computing", "az900-consumption-based-model", "az900-shared-responsibility"],
         completedLessonIndexes: [0, 1, 2],
         phase: "assessment",
         questionIndex: 2,
@@ -91,6 +93,82 @@ test("lesson and knowledge-check progress survives storage round trips", () => {
   )
   assert.equal(restored.progress.activeModuleId, "cloud-concepts")
   assert.deepEqual(restored.progress.studyActivityDays, ["2026-10-26"])
+})
+
+test("legacy lesson indexes migrate through the frozen V1 crosswalk without rewriting storage", () => {
+  const storage = new MemoryStorage()
+  const legacy = {
+    activeModuleId: "cloud-concepts",
+    modules: {
+      "cloud-concepts": {
+        currentLessonIndex: 4,
+        completedLessonIndexes: [0, 4],
+        phase: "lessons",
+        questionIndex: 0,
+        selectedAnswerIndex: null,
+        submitted: false,
+        answers: {},
+        score: 0,
+        finished: false,
+        assessmentAttempts: [],
+      },
+    },
+    practiceExamSessions: {},
+    practiceExamHistory: [],
+    studyActivityDays: [],
+  }
+  const savedValue = JSON.stringify(legacy)
+  storage.values.set(learningProgressStorageKey, savedValue)
+
+  const restored = readLearningProgress(storage, examIds)
+  const migrated = restored.progress.modules["cloud-concepts"]
+
+  assert.equal(restored.error, null)
+  assert.equal(migrated.currentLessonId, "az900-public-cloud")
+  assert.equal(migrated.currentLessonIndex, 5)
+  assert.deepEqual(migrated.completedLessonIds, ["az900-cloud-computing", "az900-public-cloud"])
+  assert.deepEqual(migrated.completedLessonIndexes, [0, 5])
+  assert.equal(storage.getItem(learningProgressStorageKey), savedValue)
+})
+
+test("stable lesson IDs override stale numeric compatibility fields", () => {
+  const restored = normalizeLearningProgress({
+    modules: {
+      "cloud-concepts": {
+        ...createEmptyModuleProgress(),
+        currentLessonId: "az900-public-cloud",
+        currentLessonIndex: 1,
+        completedLessonIds: ["az900-public-cloud"],
+        completedLessonIndexes: [0],
+      },
+    },
+  }, examIds)
+
+  const saved = restored.modules["cloud-concepts"]
+  assert.equal(saved.currentLessonId, "az900-public-cloud")
+  assert.equal(saved.currentLessonIndex, 5)
+  assert.deepEqual(saved.completedLessonIds, ["az900-public-cloud"])
+  assert.deepEqual(saved.completedLessonIndexes, [5])
+})
+
+test("unknown stable lesson IDs are filtered and reported without rewriting storage", () => {
+  const storage = new MemoryStorage()
+  const savedValue = JSON.stringify({
+    modules: {
+      "cloud-concepts": {
+        ...createEmptyModuleProgress(),
+        currentLessonId: "removed-lesson",
+        completedLessonIds: ["removed-lesson"],
+      },
+    },
+  })
+  storage.values.set(learningProgressStorageKey, savedValue)
+
+  const restored = readLearningProgress(storage, examIds)
+  assert.match(restored.error ?? "", /invalid/)
+  assert.equal(restored.progress.modules["cloud-concepts"].currentLessonId, "az900-cloud-computing")
+  assert.deepEqual(restored.progress.modules["cloud-concepts"].completedLessonIds, [])
+  assert.equal(storage.getItem(learningProgressStorageKey), savedValue)
 })
 
 test("unfinished practice exams restore question order, options, answers, and position", () => {
