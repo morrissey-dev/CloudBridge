@@ -94,6 +94,14 @@ The deployed application can be opened from a modern phone, tablet, laptop, or d
 
 The workflow uploads screenshots and a machine-readable report as a downloadable artifact. These are browser viewport checks; they do not replace final testing on physical Android and iOS devices. See [device QA](docs/DEVICE-QA.md) and [screenshots](docs/SCREENSHOTS.md).
 
+### Current application screenshots
+
+The following captures are from the production build tested by the responsive CI workflow. They show the same first-session experience at phone and desktop widths.
+
+![CloudBridge home and first-session guide at 390px phone width](docs/screenshots/390px-phone-home.png)
+
+![CloudBridge home and first-session guide at 1366px desktop width](docs/screenshots/1366px-desktop-home.png)
+
 ## AI Safari and AI-assisted development
 
 AI Safari is a design and problem-solving methodology for this project—not an AI feature inside CloudBridge. Its user-centred problem framing, constraints-aware design, 4D AI fluency, and ETHOS ethical guardrails are translated into product requirements, privacy decisions, content governance, and engineering checks.

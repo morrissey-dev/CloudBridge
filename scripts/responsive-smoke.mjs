@@ -105,6 +105,7 @@ try {
       await enrollmentDialog.getByRole("button", { name: "Start Learning" }).click()
     }
     await page.getByText("Cloud Concepts, Benefits & Cost Management").first().waitFor()
+    await page.waitForTimeout(300)
     await assertNoHorizontalOverflow(page, viewport.name, "module")
     if (viewport.width === 390 || viewport.width === 1366) {
       await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-module.png`) })

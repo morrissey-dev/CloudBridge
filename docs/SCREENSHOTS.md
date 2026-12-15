@@ -1,11 +1,13 @@
 
 # Application screenshots
 
-The repository does not currently contain manually captured screenshots of the deployed application. Do not substitute concept art or generated mockups and label them as product screenshots.
+The repository includes two real browser screenshots captured from the production build by the responsive CI workflow. They are viewport captures, not concept art or generated mockups. They are not photographs of physical devices.
 
 The Responsive smoke checks workflow captures real browser renders of the built application at phone and desktop viewport sizes. Open the [responsive workflow](https://github.com/morrissey-dev/CloudBridge/actions/workflows/responsive-smoke.yml), select the latest successful run, and download the cloudbridge-responsive-smoke artifact.
 
-Before adding screenshots to the README:
+The current README images are captured at 390 × 844 (phone) and 1366 × 900 (desktop). They were produced by the responsive workflow on 15 December 2026 and are stored under docs/screenshots/.
+
+Before refreshing screenshots in the README:
 
 1. Review the images for correct content and layout.
 2. Confirm they contain no learner personal data.
