@@ -115,7 +115,7 @@ const additionalOfficialLessons = [
   ["cloud-concepts", "Serverless computing", "az900-serverless-computing"],
   ["azure-services", "Azure Virtual Desktop", "az900-azure-virtual-desktop"],
 ] as const
-const additionalOfficialLessonIds = new Set(additionalOfficialLessons.map((item) => item[2]))
+const additionalOfficialLessonIds = new Set<string>(additionalOfficialLessons.map((item) => item[2]))
 
 test("curriculum has 105 complete, unique permanent lesson IDs", () => {
   const lessons = modules.flatMap((module) =>
