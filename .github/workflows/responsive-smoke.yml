@@ -23,7 +23,7 @@ jobs:
         run: npm run build
       - name: Check phone, tablet and desktop viewports
         env:
-          PLAYWRIGHT_PACKAGE_PATH: ${{ runner.temp }}/cloudbridge-playwright/node_modules/playwright
+          PLAYWRIGHT_PACKAGE_PATH: "${{ runner.temp }}/cloudbridge-playwright/node_modules/playwright"
         run: npm run test:responsive
       - name: Upload viewport screenshots and report
         if: always()

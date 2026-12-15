@@ -68,14 +68,35 @@ try {
     await page.getByRole("button", { name: "Get Started" }).waitFor()
     await assertNoHorizontalOverflow(page, viewport.name, "welcome")
     if (viewport.width <= 430) {
-      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-welcome.png`), fullPage: true })
+      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-welcome.png`) })
     }
 
     await page.getByRole("button", { name: "Get Started" }).click()
     await page.getByRole("heading", { name: "Ready to build your Azure skills?" }).waitFor()
     await assertNoHorizontalOverflow(page, viewport.name, "home")
+    await page.mouse.move(viewport.width - 16, viewport.height - 16)
+    if (viewport.width > 850) {
+      const collapsedLayout = await page.evaluate(() => ({
+        sidebarWidth: document.querySelector(".sidebar")?.getBoundingClientRect().width ?? 0,
+        mainMarginLeft: Number.parseFloat(getComputedStyle(document.querySelector(".main")).marginLeft),
+      }))
+      if (collapsedLayout.sidebarWidth > 100 || collapsedLayout.mainMarginLeft < 70) {
+        throw new Error(`${viewport.name}: desktop sidebar is not in its collapsed layout: ${JSON.stringify(collapsedLayout)}`)
+      }
+      await page.locator(".sidebar").hover()
+      await page.waitForTimeout(260)
+      const expandedLayout = await page.evaluate(() => ({
+        sidebarWidth: document.querySelector(".sidebar")?.getBoundingClientRect().width ?? 0,
+        mainMarginLeft: Number.parseFloat(getComputedStyle(document.querySelector(".main")).marginLeft),
+      }))
+      if (expandedLayout.sidebarWidth < 200 || expandedLayout.mainMarginLeft < 200) {
+        throw new Error(`${viewport.name}: expanded desktop navigation overlaps the main content: ${JSON.stringify(expandedLayout)}`)
+      }
+      await page.mouse.move(viewport.width - 16, viewport.height - 16)
+      await page.waitForTimeout(260)
+    }
     if (viewport.width === 390 || viewport.width === 1366) {
-      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-home.png`), fullPage: true })
+      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-home.png`) })
     }
 
     await page.getByRole("button", { name: "Start with Cloud concepts" }).click()
@@ -86,7 +107,7 @@ try {
     await page.getByText("Cloud Concepts, Benefits & Cost Management").first().waitFor()
     await assertNoHorizontalOverflow(page, viewport.name, "module")
     if (viewport.width === 390 || viewport.width === 1366) {
-      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-module.png`), fullPage: true })
+      await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-module.png`) })
     }
 
     if (viewport.width <= 850) {
