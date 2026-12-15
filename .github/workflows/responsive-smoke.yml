@@ -16,12 +16,14 @@ jobs:
       - name: Install exact project dependencies
         run: npm ci
       - name: Install temporary browser test dependency
-        run: npm install --no-save --package-lock=false playwright@1.57.0
+        run: npm install --prefix "$RUNNER_TEMP/cloudbridge-playwright" playwright@1.57.0
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: "$RUNNER_TEMP/cloudbridge-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Build production application
         run: npm run build
       - name: Check phone, tablet and desktop viewports
+        env:
+          PLAYWRIGHT_PACKAGE_PATH: ${{ runner.temp }}/cloudbridge-playwright/node_modules/playwright
         run: npm run test:responsive
       - name: Upload viewport screenshots and report
         if: always()

@@ -2,7 +2,10 @@ import { spawn } from "node:child_process"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { setTimeout as delay } from "node:timers/promises"
-import { chromium } from "playwright"
+import { createRequire } from "node:module"
+
+const require = createRequire(import.meta.url)
+const { chromium } = require(process.env.PLAYWRIGHT_PACKAGE_PATH || "playwright")
 
 const baseUrl = "http://127.0.0.1:4173"
 const artifactDirectory = path.resolve("artifacts/responsive-smoke")
