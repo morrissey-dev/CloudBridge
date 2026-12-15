@@ -92,8 +92,11 @@ try {
       await assertNoHorizontalOverflow(page, viewport.name, "open-navigation")
     }
     await page.getByRole("button", { name: "Practice quizzes", exact: true }).click()
-    await page.getByText("45-question AZ-900 practice exam").waitFor()
+    await page.getByText("Each exam contains 45 non-overlapping questions").waitFor()
     await assertNoHorizontalOverflow(page, viewport.name, "practice-quizzes")
+    if (viewport.width <= 850) {
+      await page.getByRole("button", { name: "Open main navigation" }).waitFor()
+    }
 
     if (pageErrors.length) {
       throw new Error(`${viewport.name}: browser errors: ${pageErrors.join("; ")}`)
