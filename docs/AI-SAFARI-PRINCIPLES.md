@@ -6,14 +6,33 @@
 This document records how the project applies the 154-page **AI Safari** course material supplied by the project owner. AI Safari is used as a problem-solving, product-design, and responsible-AI methodology. It is not a claim that CloudBridge contains an AI-powered runtime feature.
 
 Relevant course references:
+- **Module 1 — The Savannah Adventure:** AIM (Actor–Input–Mission), MAP (Memory–Assets–Prompt/Actions), and OCEAN output verification.
 
 - **Problem-solving frameworks, p. 1:** Root Cause Analysis, Design Thinking, Decision Matrices, and Implementation Planning.
 - **Module 7 — User-Centered Problem Framing, pp. 62–66:** begin with people's lived experience, use empathetic discovery, observe real behaviour, and co-design around the actual problem.
 - **Module 8 — Constraints-Aware Design, pp. 13–18:** design for low bandwidth, intermittent connectivity, shared devices, low-cost phones, and real operating conditions.
 - **Module 2 — AI fluency and the 4D framework, pp. 81–83:** Delegation, Description, Discernment, and Diligence.
-- **Module 3 — The Ethical Savannah, pp. 94–99:** ETHOS ethical guardrails, alongside TRACK, OASIS, and HORIZON practices.
+- **Module 3 — The Ethical Savannah, pp. 94–99:** ETHOS, TRACK, OASIS, PRIDE, and HORIZON ethical and human-oversight practices.
 
 Page references refer to the supplied AI Safari course document. They are included so the methodology is traceable rather than used as a decorative label.
+
+## Frameworks carried into the project
+
+The supplied course describes a connected framework set. CloudBridge uses the parts relevant to learning design, AI-assisted development, content quality, privacy, and human accountability.
+
+| Framework | Meaning in the AI Safari material | CloudBridge application |
+|---|---|---|
+| **AIM** | Actor, Input, Mission | Define the learner or reviewer role, the authoritative materials and constraints, and the concrete outcome before asking AI to draft or analyse. |
+| **MAP** | Memory, Assets, Prompt/Actions | Give AI only the relevant conversation context, actual project files and sources, and a bounded instruction. Do not treat model memory as a source of truth. |
+| **OCEAN** | Original, Concrete, Evident, Assertive, Narrative | Review AI-assisted drafts for useful originality, concrete examples, evidence, clear positions, and coherent explanation. Evidence and source checks remain mandatory; confident wording is not proof. |
+| **4D** | Delegation, Description, Discernment, Diligence | Delegate bounded tasks, describe context and acceptance criteria, evaluate outputs, and verify before using them. |
+| **ETHOS** | Empathy, Transparency, Human Impact, Ownership, Sovereignty | Test whether a design respects learner dignity, communicates limitations, has accountable owners, and protects user agency. |
+| **TRACK** | Training Data, Representation, Amplification, Counterfactuals, Kill Switch | Review examples and questions for biased assumptions, missing representation, harmful amplification, counterfactual failures, and the ability to stop or withdraw unsafe behaviour. |
+| **OASIS** | Opt-in, Anonymization, Sovereignty, Intentional Retention, Security | Minimise collection, make consent explicit where data is collected, limit retention, protect access, and keep learners in control of their records. |
+| **PRIDE** | Pause Points, Review Cadence, Interpretability, Disagreement Rights, Elders Council | Put human review at meaningful decision points, make decisions explainable, preserve the ability to challenge outputs, and involve accountable subject-matter and community reviewers. |
+| **HORIZON** | Historical Harm, Opportunity Cost, Ripple Effects, Intergenerational, Zero-Sum, Open Futures, Non-Human | Consider long-term effects of product decisions: exclusion, data lock-in, learner dependency, access inequalities, and consequences beyond the immediate feature. |
+
+The course's African-context examples include M-Pesa interoperability, matooke harvest cycles, Dagbamba naming conventions, SACCO financing, and data-sovereignty concerns. These are examples of contextual design—not a checklist to insert mechanically into every screen. Use the context that genuinely fits the learner and task.
 
 ## How the principles shape CloudBridge
 
@@ -44,7 +63,7 @@ The ETHOS guardrails—Empathy, Transparency, Human Impact, Ownership, and Sover
 - **Ownership:** is a human reviewer accountable for content and release decisions?
 - **Sovereignty:** does the learner understand where progress is stored and how to move or delete their own exported data?
 
-The OASIS and related ethical practices reinforce a minimum-data approach. CloudBridge stores learning progress in the browser and does not require an account. This is a privacy choice, but it also means progress is not synchronized between devices.
+OASIS translates into a minimum-data approach: opt-in, anonymization where appropriate, sovereignty, intentional retention, and security. CloudBridge stores learning progress in the browser and does not require an account. This is a privacy choice, but it also means progress is not synchronized between devices. PRIDE informs the human review model; HORIZON prompts the team to consider long-term effects rather than only immediate usability.
 
 ## Deliberate limitations
 

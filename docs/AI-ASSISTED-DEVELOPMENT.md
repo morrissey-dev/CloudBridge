@@ -110,6 +110,18 @@ Report what passed, what failed, what was not tested, and any remaining
 risk. Do not claim physical-device testing from browser emulation.
 ~~~
 
+## Applying OCEAN before accepting an AI-assisted draft
+
+Use the AI Safari OCEAN lens as an editorial aid:
+
+- **Original:** does the output add a useful angle, or merely repackage the prompt?
+- **Concrete:** are examples, service names, dates, and numbers specific enough to check?
+- **Evident:** are claims supported by traceable sources and logical evidence?
+- **Assertive:** is the recommendation clear about its assumptions and limits?
+- **Narrative:** can the intended learner follow the explanation from context to conclusion?
+
+OCEAN is a review lens, not a substitute for authoritative evidence. For Azure claims, a Microsoft Learn source and human verification are still required. A confident or persuasive explanation must never be treated as proof.
+
 ## Human accountability
 
 | Activity | AI may assist with | Human responsibility |

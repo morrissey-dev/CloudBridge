@@ -17,7 +17,7 @@ The weights describe the official exam domains. They are not a measure of the pr
 
 | Official skill area | CloudBridge coverage | Coverage judgement |
 |---|---|---|
-| Cloud computing, consumption-based pricing, and cloud models | Cloud computing; consumption-based model; public, private, hybrid, and multicloud; resource and pricing factors | Direct |
+| Cloud computing, consumption-based pricing, and cloud models | Cloud computing; consumption-based model; public, private, and hybrid models; multicloud as supplemental context; resource and pricing factors | Direct + supplemental |
 | Cloud benefits and service types | High availability; scalability; reliability; predictability; shared responsibility; IaaS/PaaS/SaaS; new explicit Serverless computing lesson | Direct, with supplemental material |
 | Azure regions, datacenters, availability zones, and resource hierarchy | Datacenters; regions; availability zones; region pairs; sovereign regions; resources; resource groups; subscriptions; management groups | Direct |
 | Compute and application hosting | Virtual machines; VM sizing; scale sets; availability sets; Azure Virtual Desktop; containers; Azure Functions; App Service | Direct |
