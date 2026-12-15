@@ -157,12 +157,6 @@ function normalizeModuleProgress(
 
   if (!module) return null
 
-  const lessonCount = module.sections.reduce(
-    (total, section) => total + section.concepts.length,
-
-    0,
-  )
-
   const lessonIdentity = resolveLessonProgress(moduleId, value)
 
   const questionCount = Math.min(

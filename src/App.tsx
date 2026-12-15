@@ -344,7 +344,7 @@ function HomeView({
         <h1>Ready to build your Azure skills?</h1>
 <p>
   Explore your learning modules, practise key concepts, and track your
-  progress toward AZ-900 readiness.
+  progress through your AZ-900 studies.
 </p>
       </section>
 
