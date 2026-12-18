@@ -1,7 +1,7 @@
 
 # CloudBridge engineering guide
 
-This file is the source of truth for human contributors and coding agents. Read it before changing the application. The product principles in [docs/AI-SAFARI-PRINCIPLES.md](docs/AI-SAFARI-PRINCIPLES.md) and the content controls in [docs/QUESTION-VERIFICATION-ROADMAP.md](docs/QUESTION-VERIFICATION-ROADMAP.md) are mandatory project guidance.
+This file is the source of truth for human contributors and coding agents. Read it before changing the application. The product principles below and the content controls in [docs/QUESTION-VERIFICATION-ROADMAP.md](docs/QUESTION-VERIFICATION-ROADMAP.md) are mandatory project guidance.
 
 ## Product mission
 
