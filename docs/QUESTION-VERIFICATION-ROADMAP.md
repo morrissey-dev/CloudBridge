@@ -68,7 +68,7 @@ These checks do **not** establish whether an Azure fact is current, whether the 
 
 ## Review record
 
-Use **docs/question-review-register.csv** as the baseline register and the generated **docs/QUESTION-REVIEW-QUEUE-V1.9.csv** as the working queue. Preserve question IDs so that a correction can be traced through practice exams and review history.
+Use **docs/question-review-register.csv** as the baseline register and the generated **docs/QUESTION-REVIEW-QUEUE.csv** as the working queue. Preserve question IDs so that a correction can be traced through practice exams and review history.
 
 The status terms mean:
 
