@@ -8,7 +8,7 @@ CloudBridge is an independent, browser-based learning platform that helps learne
 - **Source code:** https://github.com/morrissey-dev/CloudBridge
 - **Official AZ-900 study guide:** https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900
 
-CloudBridge is not affiliated with, endorsed by, or an official product of Microsoft.
+CloudBridge is not affiliated with, endorsed by, or an official product of Microsoft. The project is released under the [MIT License](LICENSE).
 
 ## Why CloudBridge?
 
@@ -145,7 +145,7 @@ When reporting a problem, include the affected screen or question ID, steps to r
 
 CloudBridge is under active development. Features and learning content may change as the project is reviewed and improved.
 
-**Licence:** A repository licence has not yet been added. Until a licence is published, do not assume that the source code is available for unrestricted reuse, redistribution, or modification.
+**Licence: MIT.** The MIT License applies to the contents of this repository, including source code, documentation, and educational materials, subject to any third-party rights and notices that may apply. It permits use, modification, distribution, and commercial use, provided the copyright and licence notices are retained. See the complete [LICENSE](LICENSE) file.
 
 ---
 
