@@ -1,4 +1,5 @@
 import { modules } from "./curriculum.ts"
+import { resolveLessonProgress } from "./lessonIdentity.ts"
 
 import { az900ExamQuestions, type AZ900Question } from "./az900Exam.ts"
 
@@ -11,7 +12,11 @@ export type KnowledgeCheckAttempt = {
 }
 
 export type ModuleLearningProgress = {
+  currentLessonId: string
+
   currentLessonIndex: number
+
+  completedLessonIds: string[]
 
   completedLessonIndexes: number[]
 
@@ -68,7 +73,11 @@ export type LearningProgress = {
 export const learningProgressStorageKey = "cloudbridge-learning-progress-v1"
 
 export const createEmptyModuleProgress = (): ModuleLearningProgress => ({
+  currentLessonId: "",
+
   currentLessonIndex: 0,
+
+  completedLessonIds: [],
 
   completedLessonIndexes: [],
 
@@ -148,11 +157,7 @@ function normalizeModuleProgress(
 
   if (!module) return null
 
-  const lessonCount = module.sections.reduce(
-    (total, section) => total + section.concepts.length,
-
-    0,
-  )
+  const lessonIdentity = resolveLessonProgress(moduleId, value)
 
   const questionCount = Math.min(
     10,
@@ -205,22 +210,13 @@ function normalizeModuleProgress(
   })
 
   return {
-    currentLessonIndex:
-      Number.isInteger(value.currentLessonIndex) &&
-      Number(value.currentLessonIndex) >= 0
-        ? Math.min(Number(value.currentLessonIndex), lessonCount - 1)
-        : 0,
+    currentLessonId: lessonIdentity.currentLessonId,
 
-    completedLessonIndexes: Array.isArray(value.completedLessonIndexes)
-      ? [
-          ...new Set(
-            value.completedLessonIndexes.filter(
-              (index): index is number =>
-                Number.isInteger(index) && index >= 0 && index < lessonCount,
-            ),
-          ),
-        ].sort((left, right) => left - right)
-      : [],
+    currentLessonIndex: lessonIdentity.currentLessonIndex,
+
+    completedLessonIds: lessonIdentity.completedLessonIds,
+
+    completedLessonIndexes: lessonIdentity.completedLessonIndexes,
 
     phase: value.phase === "assessment" ? "assessment" : "lessons",
 
@@ -443,14 +439,33 @@ export function readLearningProgress(
     if (!raw) return { progress: createEmptyLearningProgress(), error: null }
     const parsed: unknown = JSON.parse(raw)
     const progress = normalizeLearningProgress(parsed, examIds)
-    const comparableProgress: Record<string, unknown> = { ...progress }
-    if (isRecord(parsed) && !("studyActivityDays" in parsed)) {
-      delete comparableProgress.studyActivityDays
+    const comparableProgress = JSON.parse(JSON.stringify(progress)) as Record<string, unknown>
+    const comparableSaved = JSON.parse(JSON.stringify(parsed)) as unknown
+    if (isRecord(comparableSaved) && isRecord(comparableSaved.modules) && isRecord(comparableProgress.modules)) {
+      for (const module of modules) {
+        const savedModule = comparableSaved.modules[module.id]
+        const normalizedModule = comparableProgress.modules[module.id]
+        if (!isRecord(savedModule) || !isRecord(normalizedModule)) continue
+
+        // Numeric positions are compatibility fields derived from stable IDs.
+        // Ignore them when comparing schemas so curriculum reordering is not corruption.
+        delete savedModule.currentLessonIndex
+        delete savedModule.completedLessonIndexes
+        delete normalizedModule.currentLessonIndex
+        delete normalizedModule.completedLessonIndexes
+
+        // Missing IDs indicate a legitimate V1 record being migrated in memory.
+        if (!("currentLessonId" in savedModule)) delete normalizedModule.currentLessonId
+        if (!("completedLessonIds" in savedModule)) delete normalizedModule.completedLessonIds
+      }
+      if (!("studyActivityDays" in comparableSaved)) {
+        delete comparableProgress.studyActivityDays
+      }
     }
     return {
       progress,
       error:
-        canonicalJson(comparableProgress) === canonicalJson(parsed)
+        canonicalJson(comparableProgress) === canonicalJson(comparableSaved)
           ? null
           : "Some saved learning progress was invalid and could not be restored.",
     }

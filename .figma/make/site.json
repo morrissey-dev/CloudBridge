@@ -1,13 +1,13 @@
 
 {
   "title": "CloudBridge | AZ-900 Learning",
-  "description": "An unofficial Azure Fundamentals learning platform with practice quizzes, explanations, flashcards, case studies and revision planning.",
+  "description": "An independent, learner-centered AZ-900 study space with structured lessons, practice exams, scenario practice, guided labs and progress tools.",
   "language": "en",
   "robots": {
     "index": true
   },
   "accessibility": {
-    "addBypassLinks": false,
+    "addBypassLinks": true,
     "ignoreReducedMotion": false
   },
   "icons": {

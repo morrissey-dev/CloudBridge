@@ -23,6 +23,9 @@ export function auditQuestionBank(questions: readonly AZ900Question[]) {
     flaggedForVerification,
     notesReviewed,
     unclassified,
+    explicitReviewBacklog: flaggedForVerification + notesReviewed,
+    independentlyVerified: 0,
+    notIndependentlyVerified: questions.length,
     missingReviewSources,
     notFlaggedButNotIndependentlyVerified: unclassified,
     missingExplanations,
@@ -42,6 +45,8 @@ export function summarizeExamReviewStatus(questions: readonly AZ900Question[]) {
     flaggedForVerification: questions.filter((item) => item.verificationStatus === "needs-verification").length,
     notesReviewed: questions.filter((item) => item.verificationStatus === "notes-reviewed").length,
     unclassified: questions.filter((item) => !item.verificationStatus).length,
+    explicitReviewBacklog: questions.filter((item) => item.verificationStatus === "needs-verification" || item.verificationStatus === "notes-reviewed").length,
     independentlyVerified: 0, // no independently verified status is defined for this authored bank
+    notIndependentlyVerified: questions.length,
   }
 }

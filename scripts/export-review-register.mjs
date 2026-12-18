@@ -6,7 +6,7 @@ import { buildReviewQueueCSV, getReviewQueue } from "../src/questionReviewLedger
 import { getFeedbackCoverage } from "../src/examFeedback.ts"
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const target = resolve(projectRoot, "docs/QUESTION-REVIEW-QUEUE-V1.9.csv")
+const target = resolve(projectRoot, "docs/QUESTION-REVIEW-QUEUE.csv")
 writeFileSync(target, buildReviewQueueCSV(az900ExamQuestions), "utf8")
 const queue = getReviewQueue(az900ExamQuestions)
 const byStatus = Object.groupBy(queue, (item) => item.reviewStage)

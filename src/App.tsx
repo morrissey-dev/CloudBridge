@@ -167,6 +167,10 @@ function WelcomeScreen({ onGetStarted }: { onGetStarted: () => void }) {
           >
             Get Started <Icon name="arrow" size={18} />
           </button>
+          <p className="welcome-privacy-note">
+            No account or Azure subscription is required to explore. Progress stays in this browser;
+            export a backup to move it to another device.
+          </p>
         </div>
         <div aria-hidden="true" className="welcome-visual">
           <div className="welcome-visual-orbit welcome-visual-orbit-one" />
@@ -340,7 +344,7 @@ function HomeView({
         <h1>Ready to build your Azure skills?</h1>
 <p>
   Explore your learning modules, practise key concepts, and track your
-  progress toward AZ-900 readiness.
+  progress through your AZ-900 studies.
 </p>
       </section>
 
@@ -357,6 +361,52 @@ function HomeView({
           View My Learning <Icon name="arrow" size={17} />
         </button>
       </section>
+
+      {learningOverview.completedLessons === 0 && (
+        <section aria-labelledby="first-session-title" className="first-session-guide">
+          <div className="first-session-heading">
+            <div className="eyebrow">A simple place to begin</div>
+            <h2 id="first-session-title">Your first study session</h2>
+            <p>
+              You do not need to use every tool at once. Start with one concept,
+              check what you understood, and use the feedback to choose your next step.
+            </p>
+          </div>
+          <ol className="first-session-steps">
+            <li>
+              <span>01</span>
+              <strong>Learn one concept</strong>
+              <p>Read the plain-language explanation and its practical example.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Check your understanding</strong>
+              <p>Complete the short knowledge check and read the explanations.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Choose what comes next</strong>
+              <p>Review your progress and revisit any concept that needs more practice.</p>
+            </li>
+          </ol>
+          <div className="first-session-actions">
+            <button
+              className="primary-button"
+              onClick={() => enrolledModules.has(0) ? onOpenModule(0) : onEnroll(0)}
+              type="button"
+            >
+              Start with Cloud concepts <Icon name="arrow" size={17} />
+            </button>
+            <button className="secondary-button" onClick={() => onNavigate("Study plan")} type="button">
+              Build a study plan
+            </button>
+          </div>
+          <p className="first-session-note">
+            Progress is saved in this browser, not automatically shared across devices.
+            Export a backup before switching browsers or devices.
+          </p>
+        </section>
+      )}
 
       <section aria-label="Learner progress" className="home-progress">
         <div className="home-progress-heading">
@@ -678,7 +728,11 @@ function ModuleDetail({
 
   useEffect(() => {
     const progress: ModuleLearningProgress = {
+      currentLessonId: lesson?.id ?? "",
       currentLessonIndex: lessonIndex,
+      completedLessonIds: completedLessonIndexes.flatMap((index) =>
+        lessons[index] ? [lessons[index].id] : [],
+      ),
       completedLessonIndexes,
       phase,
       questionIndex,
@@ -700,6 +754,7 @@ function ModuleDetail({
     completedLessonIndexes,
     finished,
     lessonIndex,
+    lessons,
     module.id,
     onProgressChange,
     phase,
@@ -1511,7 +1566,7 @@ function QuizView({
           <div className="eyebrow">Exam practice</div>
           <div className="view-title">Build confidence, one practice exam at a time.</div>
           <p>Each exam contains 45 non-overlapping questions: 13 cloud concepts, 18 architecture and services, and 14 management and governance. Question and answer order are randomized. Answers and explanations appear in your results review.</p>
-          <p className="exam-verification-note">{currentQuestionAudit.flaggedForVerification} of {currentQuestionAudit.total} questions are explicitly flagged for verification. {currentQuestionAudit.notesReviewed} have been checked against the supplied notes (not independently verified against current service documentation); {currentQuestionAudit.unclassified} have no review status. These scores are for CloudBridge study practice, not a Microsoft exam-readiness prediction.</p>
+          <p className="exam-verification-note">{currentQuestionAudit.explicitReviewBacklog} of {currentQuestionAudit.total} questions remain in the explicit verification queue ({currentQuestionAudit.flaggedForVerification} flagged and {currentQuestionAudit.notesReviewed} compared with supplied notes only). Another {currentQuestionAudit.unclassified} are unclassified. None is independently verified against current Microsoft Learn documentation. These scores are for CloudBridge study practice, not a Microsoft exam-readiness prediction.</p>
         </div>
         <div className="module-card-grid exam-choice-grid">
           {practiceExams.map((item, examIndex) => (
@@ -1519,7 +1574,7 @@ function QuizView({
               <div className="module-card-number">0{examIndex + 1}</div>
               <div className="module-card-icon"><Icon name="quiz" size={24} /></div>
               <div className="module-card-meta">{practiceExamPools[examIndex].length} questions · Mixed difficulty</div>
-              <p className="exam-verification-note">{summarizeExamReviewStatus(practiceExamPools[examIndex]).flaggedForVerification} flagged for verification · {summarizeExamReviewStatus(practiceExamPools[examIndex]).notesReviewed} notes-reviewed · {summarizeExamReviewStatus(practiceExamPools[examIndex]).unclassified} not reviewed.</p>
+              <p className="exam-verification-note">{summarizeExamReviewStatus(practiceExamPools[examIndex]).explicitReviewBacklog} pending official review · {summarizeExamReviewStatus(practiceExamPools[examIndex]).unclassified} unclassified.</p>
               <div className="module-card-title">{item.title}</div>
               <p>{item.subtitle}</p>
               <button className="primary-button" onClick={() => startExam(item.id)}>
@@ -1637,6 +1692,9 @@ function QuizView({
                 {item.verificationStatus === "notes-reviewed" && (
                   <p className="exam-verification-note">Checked against supplied Azure notes; independent Microsoft documentation review remains pending.</p>
                 )}
+                {!item.verificationStatus && (
+                  <p className="exam-verification-note">No review classification is recorded for this question. Treat it as unverified.</p>
+                )}
               </div>
             </details>
           ))}
@@ -1663,6 +1721,9 @@ function QuizView({
             )}
             {question.verificationStatus === "notes-reviewed" && (
               <strong className="verification-badge">Compared with supplied Azure notes</strong>
+            )}
+            {!question.verificationStatus && (
+              <strong className="verification-badge">Review status not assigned</strong>
             )}
           </p>
           <div className="quiz-question">{question.question}</div>

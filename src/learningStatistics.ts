@@ -44,6 +44,11 @@ export function getModuleLessonProgress(
     0,
   )
 
+  const lessons = module.sections.flatMap((section) => section.concepts)
+  const lessonIds = new Set(lessons.map((lesson) => lesson.id))
+  const completedIds = new Set(
+    savedProgress?.completedLessonIds?.filter((id) => lessonIds.has(id)),
+  )
   const completedIndexes = new Set(
     savedProgress?.completedLessonIndexes.filter(
       (index) => Number.isInteger(index) && index >= 0 && index < totalLessons,
@@ -52,7 +57,12 @@ export function getModuleLessonProgress(
 
   const completedLessons = legacyCompleted
     ? totalLessons
-    : Math.min(completedIndexes.size, totalLessons)
+    : Math.min(
+        savedProgress?.completedLessonIds !== undefined
+          ? completedIds.size
+          : completedIndexes.size,
+        totalLessons,
+      )
 
   return {
     completedLessons,

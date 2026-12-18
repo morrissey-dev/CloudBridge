@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { createEmptyLearningProgress, type CompletedExamAttempt } from "./learningProgress.ts"
+import { createEmptyLearningProgress, createEmptyModuleProgress, type CompletedExamAttempt } from "./learningProgress.ts"
 import type { AZ900Question } from "./az900Exam.ts"
 import type { ScenarioQuestion } from "./scenarioQuestions.ts"
 import { sourceLearningObjectives } from "./learningObjectives.ts"
@@ -85,4 +85,17 @@ test("study sessions follow preferences without inventing calendar dates or chan
   const fallback=buildRevisionSessions(plan.actions,100,0)
   assert.ok(fallback.length<=4)
   assert.ok(fallback.every(s=>s.minutes===30))
+})
+
+
+test("revision planning recognizes a completed lesson by permanent ID", () => {
+  const learning = createEmptyLearningProgress()
+  const objective = sourceLearningObjectives.find((item) => item.id === "LO-001")!
+  learning.modules[objective.moduleId] = {
+    ...createEmptyModuleProgress(),
+    completedLessonIds: [objective.lessonId],
+    completedLessonIndexes: [],
+  }
+  const result = getRevisionPlan(learning, {}, options)
+  assert.equal(result.actions.some((item) => item.objectiveId === objective.id), false)
 })

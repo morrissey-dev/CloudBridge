@@ -46,13 +46,17 @@ export function getObjectiveEvidence(
   if (!objective) throw new Error("Unknown learning objective")
   const module = modules.find((item) => item.id === objective.moduleId)
   const lessonIndex = module?.sections.flatMap((section) => section.concepts)
-    .findIndex((concept) => concept.title === objective.lessonTitle) ?? -1
+    .findIndex((concept) => concept.id === objective.lessonId) ?? -1
   const saved = learningProgress.modules[objective.moduleId]
   const relevantScenarios = scenarioQuestions.filter((question) => question.objectiveId === objectiveId)
   const attempted = relevantScenarios.filter((question) => !!scenarioProgress[question.id])
   return {
-    lessonCompleted: lessonIndex >= 0 && (legacyCompletedModuleIds.has(objective.moduleId) ||
-      !!saved?.completedLessonIndexes.includes(lessonIndex)),
+    lessonCompleted: lessonIndex >= 0 && (
+      legacyCompletedModuleIds.has(objective.moduleId) ||
+      (saved?.completedLessonIds !== undefined
+        ? saved.completedLessonIds.includes(objective.lessonId)
+        : !!saved?.completedLessonIndexes.includes(lessonIndex))
+    ),
     scenarioCount: relevantScenarios.length,
     scenarioAttempted: attempted.length,
     scenarioCorrectOnLatest: attempted.filter((item) => scenarioProgress[item.id]?.correct).length,

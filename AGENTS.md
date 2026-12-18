@@ -1,43 +1,90 @@
-# figma-make-app
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+# CloudBridge engineering guide
 
-## Development Server
+This file is the source of truth for human contributors and coding agents. Read it before changing the application. The product principles below and the content controls in [docs/QUESTION-VERIFICATION-ROADMAP.md](docs/QUESTION-VERIFICATION-ROADMAP.md) are mandatory project guidance.
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+## Product mission
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+CloudBridge is an independent, learner-centred AZ-900 study companion. Solve learner problems before proposing features. The product must remain practical, accessible on low-cost mobile devices, privacy-respecting, and honest about what has and has not been verified.
 
-## Project Structure
+## Preflight and change safety
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+1. Inspect **git status --short --branch** and the current diff before editing.
+2. Preserve uncommitted user work and intentional deletions. Never use **git reset --hard**, **git clean -fd**, or destructive checkout commands to make a workspace appear clean.
+3. Work on a focused feature branch. Do not commit directly to **main**.
+4. Inspect relevant source, tests, and documentation before changing behaviour.
+5. Keep commits focused and explain the user-facing or engineering outcome.
+6. Do not modify Figma toolchain configuration unless the task requires it.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+## AI Safari design requirements
 
-## Dependencies
+- **African-centred and contextual:** use realistic contexts and examples that reflect learners' environments without tokenism or stereotypes.
+- **User-centred:** begin with the learner's task, barrier, and desired outcome—not a feature list.
+- **Practical:** connect explanations to scenarios, applied practice, feedback, and a useful next step.
+- **Dignity and privacy:** collect the minimum data, avoid unnecessary accounts and tracking, and never store credentials.
+- **Constraints-aware:** design for phones, low bandwidth, shared devices, and limited access to paid cloud resources.
+- **Human accountability:** AI can assist with drafting and analysis; people remain responsible for source verification, content approval, and release decisions.
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+## Curriculum and question governance
 
-## Styling
+- Use the current [Microsoft AZ-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900) as the authority for exam scope.
+- Keep learner-provided objectives distinct from Microsoft's official skills outline.
+- Label enrichment material where it goes beyond the exam scope.
+- Never mark a question verified because it passes structural tests or because an AI model says it is correct.
+- A question is not independently verified until its official Microsoft Learn source, review date, primary reviewer, and independent second reviewer are recorded.
+- Keep the current review status visible. See the question-verification roadmap.
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+## Stable learner progress
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+- Every curriculum lesson must have a permanent, unique az900-... ID.
+- Do not use a lesson title or array position as its permanent identity.
+- Preserve the V1 lesson-ID crosswalk as a historical mapping. Never regenerate it from a changed curriculum order.
+- Stable IDs are authoritative. Numeric lesson indexes are compatibility fields derived from IDs.
+- Any change to saved progress must include tests for legacy migration, repeated normalization, unknown values, and backup/restore compatibility.
+- Do not change the browser storage key without an explicit versioned migration.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+## Privacy and security
 
-## Code quality
+- Do not introduce authentication, a backend, analytics, third-party tracking, or an AI runtime unless the user explicitly approves the need and the data flow.
+- Never request or commit Azure credentials, tokens, passwords, private keys, or personal learner records.
+- Keep guided labs simulated unless a separately approved Azure integration is designed with cost and safety controls.
+- Keep storage failures visible and actionable; do not silently overwrite learner data.
 
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+## Responsive and accessible UI
+
+- Support phone, tablet, and desktop layouts.
+- Avoid horizontal scrolling at 320px and above.
+- Maintain keyboard navigation, visible focus, semantic headings, accessible names, and reduced-motion support.
+- Keep touch targets comfortably usable on mobile.
+- Update the responsive smoke checks when changing navigation or major views.
+- Do not claim physical-device verification from viewport emulation alone.
+
+## Engineering workflow
+
+Use the committed lockfile and run:
+
+~~~bash
+npm ci
+npm run typecheck
+npm test
+npm run build
+~~~
+
+For browser viewport validation:
+
+~~~bash
+npm install --no-save --package-lock=false playwright@1.57.0
+npx playwright install chromium
+npm run test:responsive
+~~~
+
+Use **npm run review:export** when changing the question-review ledger. Do not manually mark questions approved without the evidence required by the review roadmap.
+
+## Code conventions
+
+- Follow the existing TypeScript and React patterns.
+- Keep pure domain logic in small, testable modules.
+- Use stable IDs as React keys when available.
+- Keep dependencies minimal and justify additions.
+- Avoid unrelated refactors and generated files.
+- Update the README and the relevant documentation when product behaviour or limitations change.

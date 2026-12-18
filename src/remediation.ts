@@ -141,8 +141,13 @@ export function getRevisionPlan(
     fallback = true
     for (const objective of objectives) {
       const module = modules.find(item => item.id === objective.moduleId)
-      const index = module?.sections.flatMap(section => section.concepts).findIndex(x => x.title === objective.lessonTitle) ?? -1
-      if (index < 0 || !!learning.modules[objective.moduleId]?.completedLessonIndexes.includes(index)) continue
+      const lessons = module?.sections.flatMap((section) => section.concepts) ?? []
+      const lessonIndex = lessons.findIndex((lesson) => lesson.id === objective.lessonId)
+      const saved = learning.modules[objective.moduleId]
+      const lessonCompleted = saved?.completedLessonIds !== undefined
+        ? saved.completedLessonIds.includes(objective.lessonId)
+        : lessonIndex >= 0 && !!saved?.completedLessonIndexes.includes(lessonIndex)
+      if (lessonIndex < 0 || lessonCompleted) continue
       addEvidence(objective.id,"scenario", "")
       if (evidence.size >= 3) break
     }
@@ -153,8 +158,14 @@ export function getRevisionPlan(
     if (!objective) continue
     const module=modules.find(item=>item.id===objective.moduleId)
     if (!module) continue
-    const lessonIndex = module.sections.flatMap(section=>section.concepts).findIndex(item=>item.title===objective.lessonTitle)
-    const lessonCompleted = lessonIndex >= 0 && !!learning.modules[objective.moduleId]?.completedLessonIndexes.includes(lessonIndex)
+    const lessons = module.sections.flatMap((section) => section.concepts)
+    const lessonIndex = lessons.findIndex((lesson) => lesson.id === objective.lessonId)
+    const saved = learning.modules[objective.moduleId]
+    const lessonCompleted = lessonIndex >= 0 && (
+      saved?.completedLessonIds !== undefined
+        ? saved.completedLessonIds.includes(objective.lessonId)
+        : !!saved?.completedLessonIndexes.includes(lessonIndex)
+    )
     const missedExamQuestions=items.exam.size
     const missedScenarios=fallback?0:items.scenario.size
     actions.push({

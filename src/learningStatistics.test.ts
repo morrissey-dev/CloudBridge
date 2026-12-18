@@ -32,6 +32,7 @@ test("module lesson percentage uses unique curriculum lesson indexes", () => {
     {
       ...createEmptyModuleProgress(),
 
+      completedLessonIds: module.sections.flatMap((section) => section.concepts).slice(0, 2).map((lesson) => lesson.id),
       completedLessonIndexes: [0, 1, 1, totalLessons, -1],
     },
   )
@@ -41,6 +42,21 @@ test("module lesson percentage uses unique curriculum lesson indexes", () => {
   assert.equal(progress.completedLessons, 2)
 
   assert.equal(progress.percent, Math.round((2 / totalLessons) * 100))
+})
+
+test("stable lesson IDs take precedence over stale numeric indexes", () => {
+  const module = modules[0]
+  const lessons = module.sections.flatMap((section) => section.concepts)
+  const progress = getModuleLessonProgress(module, {
+    ...createEmptyModuleProgress(),
+    currentLessonId: lessons[3].id,
+    currentLessonIndex: 3,
+    completedLessonIds: [lessons[3].id],
+    completedLessonIndexes: [0, 1],
+  })
+
+  assert.equal(progress.completedLessons, 1)
+  assert.equal(progress.percent, Math.round(100 / progress.totalLessons))
 })
 
 test("legacy completed modules count all curriculum lessons as completed", () => {
@@ -61,6 +77,7 @@ test("overall lesson and topic counts derive from curriculum and saved assessmen
   progress.modules[module.id] = {
     ...createEmptyModuleProgress(),
 
+    completedLessonIds: module.sections.flatMap((section) => section.concepts).slice(0, 2).map((lesson) => lesson.id),
     completedLessonIndexes: [0, 1],
 
     assessmentAttempts: [

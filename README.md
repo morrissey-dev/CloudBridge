@@ -1,213 +1,152 @@
 # CloudBridge
 
-**Your bridge to Azure cloud confidence.**
+**Learn cloud computing. Practise real-world scenarios. Prepare for Azure Fundamentals.**
 
-**Version 1.9.0:** 18 source-notes-reviewed governance questions now have individual answer-choice explanations; practice-exam results have a missed-question filter, and the editorial CSV exports those explanations and suggested official reading links. These are *editorial study aids*, not independent certification of the question bank.
+CloudBridge is an independent, browser-based learning platform that helps learners understand cloud computing and prepare for the Microsoft Azure Fundamentals (AZ-900) certification.
 
-CloudBridge is an unofficial Microsoft Azure Fundamentals (AZ-900) learning platform designed to help learners study cloud concepts, practise exam-style questions, and revise key topics in a structured way.
+- **Try CloudBridge:** https://cloudbridge-az900.netlify.app/
+- **Source code:** https://github.com/morrissey-dev/CloudBridge
+- **Official AZ-900 study guide:** https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900
 
+CloudBridge is not affiliated with, endorsed by, or an official product of Microsoft. The project is released under the [MIT License](LICENSE).
 
-## The Problem
+## Why CloudBridge?
 
-Learners preparing for AZ-900 need to understand a broad range of cloud concepts, Azure services, and management and governance topics. Relying on passive reading alone can make it difficult to identify knowledge gaps and prepare effectively.
+Preparing for a cloud certification can involve moving between documentation, notes, practice questions, flashcards, and separate progress trackers. CloudBridge brings these activities together so learners can study a concept, practise applying it, review misunderstandings, and keep track of their learning in one place.
 
+## The learning experience
 
-## The Solution
+1. **Learn** — explore structured lessons covering Azure Fundamentals.
+2. **Practise** — answer knowledge-check and scenario-based questions.
+3. **Apply** — work through guided, simulated Azure labs and case-based activities.
+4. **Review** — revisit flashcards, explanations, and areas that need more attention.
+5. **Track** — use learning insights and a study planner to organise revision.
 
-CloudBridge brings learning and revision tools together in one platform, helping learners study concepts, test their understanding, and organise their preparation.
+### Main capabilities
 
+| Area | What it provides |
+|---|---|
+| Curriculum | Structured lessons organised around Azure Fundamentals concepts and examination domains. |
+| Learning objectives | 63 objectives from supplied study material mapped to lessons. |
+| Scenario practice | 77 scenario-based questions for applying concepts. |
+| Practice exams | Five practice exams, each containing 45 questions. |
+| Revision | Flashcards and answer explanations. |
+| Practical activities | Guided Azure lab simulations and case-based learning. |
+| Study support | A study planner, progress summaries, and learning insights. |
+| Progress portability | Export and restore learning progress using the application's backup feature. |
 
+## Curriculum alignment and question quality
 
-## V1.8 additions
+CloudBridge uses Microsoft's published AZ-900 study guide as the reference for the official examination domains. It also preserves 63 objectives from learner-provided study material. These are separate sources: Microsoft's guide defines the examination scope, while the supplied objectives provide an additional traceability layer.
 
-- **Personalised revision queue:** Learning Insights and Study Plan show review suggestions based on a learner's latest per-exam wrong/unanswered answers and last scenario attempts. Exam question labels are linked to source objectives only through a curated explicit crosswalk.
-- **Practical study guidance:** Open the relevant module, retry an objective-linked scenario, and view suggested weekly sessions based on study-day and time preferences.
-- **Honest data boundaries:** Unmapped exam mistakes are disclosed rather than arbitrarily linked to source learning objectives. No unverified question is presented as official Microsoft exam readiness evidence.
-- **Safe upgrades:** No new storage keys or migrations, existing records and progress backup unchanged.
-- **Tests:** 70 automated tests pass; TypeScript validates. Build still needs a clean dependency install and local or CI verification.
-- See [`docs/HOW-TO-UPGRADE-V1.8.md`](docs/HOW-TO-UPGRADE-V1.8.md) and [`docs/V1.8-RELEASE-NOTES.md`](docs/V1.8-RELEASE-NOTES.md).
+The question bank contains **264 questions**. Its current review classifications are:
 
-## V1.6 additions
+| Review classification | Questions |
+|---|---:|
+| Flagged for independent verification against current Microsoft sources | 206 |
+| Compared with supplied notes only; Microsoft verification still pending | 18 |
+| Not yet classified | 40 |
+| Independently verified against current Microsoft Learn documentation | 0 |
 
-- **77 scenario questions** aligned to the existing 63 original objectives, including 14 second questions for deeper practice. These are original study exercises, not official exam questions or proof of mastery.
-- **Two optional hands-on paths** linked to Microsoft resources: a pricing-estimate activity requiring no deployment, and an NSG tutorial that may create billable Azure resources. CloudBridge makes **no** Azure API requests and stores only self-reported checklist ticks.
-- **Per-exam review disclosure** shows how many questions were compared with the supplied notes, explicitly flagged for review, or have no review classification. The existing 264-question bank has not been independently certified.
-- **Safe backup support** for optional hands-on checklist progress; earlier keys, question IDs, saved sessions, labs and scenarios remain compatible.
-- **GitHub Actions CI** for tests, TypeScript and a clean production build on Node.js 22 (must be confirmed when pushed to GitHub).
-- Read [`docs/HOW-TO-UPGRADE-V1.6.md`](docs/HOW-TO-UPGRADE-V1.6.md), [`docs/V1.6-RELEASE-NOTES.md`](docs/V1.6-RELEASE-NOTES.md), and [`docs/QUESTION-VERIFICATION-PLAN-V1.6.md`](docs/QUESTION-VERIFICATION-PLAN-V1.6.md).
+No question is currently represented as independently verified against current Microsoft Learn documentation. Automated checks can identify structural problems, but they cannot establish that an Azure fact is current or that an answer is factually correct. Independent human review remains necessary.
 
-## V1.5 additions
+See the [AZ-900 skills alignment](docs/AZ-900-SKILLS-ALIGNMENT.md) and [question-verification roadmap](docs/QUESTION-VERIFICATION-ROADMAP.md) for the curriculum crosswalk and review process.
 
-- **63 scenario questions**, one or more mapped to each of the 63 distinct original handout objectives; a single question does not prove mastery.
-- **Two guided, offline-simulated labs**: Azure Storage choices and network-access planning (four steps each). They do not access an Azure subscription or deploy resources.
-- **Six separate Azure Storage objectives** from the detailed notes / current AZ-900 guide, without altering the original handout objectives.
-- **Saved lab results** through `cloudbridge-lab-progress-v1`, included in backup/restore. Existing progress keys and question IDs remain unchanged.
-- Read [`docs/HOW-TO-UPGRADE-V1.5.md`](docs/HOW-TO-UPGRADE-V1.5.md) and [`docs/V1.5-RELEASE-NOTES.md`](docs/V1.5-RELEASE-NOTES.md) before applying the upgrade.
+## Data, privacy, and limitations
 
-## V1.4 additions
+- No learner account is required.
+- Learning progress is stored in the browser's local storage and is not automatically synchronized between devices.
+- Use the backup and restore feature to move progress between browsers.
+- Guided labs are simulations. They do not connect to an Azure subscription or create billable Azure resources.
+- No AI model runs inside the application, and learner answers are not sent to an AI service for runtime evaluation.
+- The initial application load requires an internet connection. CloudBridge is not currently an offline-first application.
 
-- **36 objective-linked scenarios**, with topic filters, review of incorrect latest answers, and navigation from the objectives tracker.
-- **Source review transparency:** 18 existing governance exam questions compared with the learner-provided Azure notes; all unreviewed items remain marked accordingly. This is not Microsoft validation.
-- **Curriculum gap register** compares the learner's separate objective list with the official AZ-900 guide, including the Azure storage topics in the full notes.
-- **Compatibility:** preserved all existing localStorage keys and all original scenario IDs. See `docs/V1.4-RELEASE-NOTES.md` and `docs/HOW-TO-UPGRADE-V1.4.md`.
+## AI transparency
 
-## Key Features
+AI tools assisted parts of the development process, including problem analysis, code drafting, test ideas, curriculum mapping, and documentation. AI-generated suggestions were treated as drafts requiring human review and source verification.
 
+CloudBridge is **not an AI-powered learning application**. No AI model runs inside the deployed platform. Read the [AI transparency statement](docs/AI-TRANSPARENCY.md).
 
-- **Learning Modules:** Explore structured Azure Fundamentals learning content.
+## Responsive testing
 
-- **Practice Quizzes:** Take one of five randomized, non-overlapping 45-question AZ-900 practice exams with area-level scoring and answer review. New questions are visibly marked for verification against official Microsoft Learn documentation.
+The responsive GitHub Actions workflow checks the production build in Chromium at phone, tablet, and desktop viewport sizes. It checks selected screens for horizontal overflow and uncaught browser errors and uploads screenshots as workflow artifacts.
 
-- **Flashcards:** Review key terms and concepts.
+These are automated browser viewport checks, not physical-device tests. Physical Android and iOS validation remains separate. See [Device and responsive QA](docs/DEVICE-QA.md) and [Application screenshots](docs/SCREENSHOTS.md).
 
-- **Case Studies:** Apply cloud concepts to practical scenarios.
+## Run CloudBridge locally
 
-- **Study Planner:** Organise revision sessions and learning goals.
+### Requirements
 
-- **My Learning:** Track enrolled modules and learning progress.
+- Node.js 22.12 or later.
+- npm.
 
-
-
-## AZ-900 Learning Areas
-
-
-CloudBridge is designed around the Azure Fundamentals learning objectives, including:
-
-- Cloud concepts
-
-- Azure architecture and services
-
-- Azure management and governance
-
-
-
-## Technology Stack
-
-- React
-
-- TypeScript
-
-- Vite
-
-- CSS
-
-
-
-## Getting Started
-
-### Prerequisites
-
-
-
-Install [Node.js](https://nodejs.org/) and npm.
-
-
-### Installation
-
-
-
-Clone the repository:
+### Install and start
 
 ```bash
-
 git clone https://github.com/morrissey-dev/CloudBridge.git
-
 cd CloudBridge
-
-```
-
-
-
-Install dependencies:
-```bash
-
-npm install
-
-```
-
-
-
-Start the development server:
-
-```bash
-
+npm ci
 npm run dev
-
 ```
 
-Follow the local URL printed in your terminal to open the application.
+Vite prints a local development URL in the terminal. Open that address in your browser.
 
+### Available commands
 
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the local development server. |
+| `npm run typecheck` | Run the TypeScript type check. |
+| `npm test` | Run the automated test suite. |
+| `npm run build` | Create the production build. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run review:export` | Regenerate the question-review queue. |
+| `npm run test:responsive` | Run the responsive Chromium smoke checks. |
 
-### Production Build
-
-Run:
+Run the core checks before submitting a change:
 
 ```bash
-
+npm run typecheck
+npm test
 npm run build
-
 ```
 
+For local responsive browser checks, install Playwright and Chromium:
 
+```bash
+npm install --no-save --package-lock=false playwright@1.57.0
+npx playwright install chromium
+npm run build
+npm run test:responsive
+```
 
-## Progress and Data
+## Project documentation
 
-Study plans and learning progress are stored locally in the browser where supported by the application. Lesson positions, completed lessons, knowledge-check answers and results, unfinished practice exams, and completed exam history are included. Progress is not necessarily synchronised between different devices or browsers.
+| Document | Purpose |
+|---|---|
+| [AI transparency](docs/AI-TRANSPARENCY.md) | Explains how AI assisted development and the limits of that assistance. |
+| [AZ-900 skills alignment](docs/AZ-900-SKILLS-ALIGNMENT.md) | Maps the curriculum to Microsoft's examination objectives. |
+| [Question-verification roadmap](docs/QUESTION-VERIFICATION-ROADMAP.md) | Explains question-review status, evidence, and approval requirements. |
+| [Device and responsive QA](docs/DEVICE-QA.md) | Describes automated viewport coverage and outstanding physical-device checks. |
+| [Application screenshots](docs/SCREENSHOTS.md) | Explains how to access screenshots generated by the testing workflow. |
 
-The first-visit welcome screen stores its completion flag separately in browser local storage; it does not replace or reset learning progress. Existing enrollment, started-module, and completed-module data remains in its original storage keys. Curriculum topic and lesson counts, module completion percentages, assessment results, exam averages, daily study dates, and consecutive-day streaks are calculated from saved progress and the curriculum. Study activity is recorded when a learner completes lesson steps, submits quiz answers, or reviews flashcards; multiple study actions on one local calendar day count as one study day.
+## Contributing
 
-## Project Status
+Contributions, issue reports, and suggestions are welcome.
 
-CloudBridge is a learning project intended to support Azure Fundamentals preparation. It is not an official Microsoft product, and it does not replace Microsoft's official learning materials.
+1. Describe the learner problem an improvement addresses.
+2. Keep curriculum changes traceable to the relevant AZ-900 skill or clearly label them as supplemental.
+3. Do not mark questions as verified without the evidence and independent reviews described in the [question-verification roadmap](docs/QUESTION-VERIFICATION-ROADMAP.md).
+4. Run the type check, tests, and production build before submitting code changes.
 
+When reporting a problem, include the affected screen or question ID, steps to reproduce it, and expected behaviour. Remove personal information from screenshots.
 
+## Project status and licence
 
-## Repository
+CloudBridge is under active development. Features and learning content may change as the project is reviewed and improved.
 
-[https://github.com/morrissey-dev/CloudBridge](https://github.com/morrissey-dev/CloudBridge)
+**Licence: MIT.** The MIT License applies to the contents of this repository, including source code, documentation, and educational materials, subject to any third-party rights and notices that may apply. It permits use, modification, distribution, and commercial use, provided the copyright and licence notices are retained. See the complete [LICENSE](LICENSE) file.
 
-## Version 1.1 — Source-aligned assessment improvements
+---
 
-- 63 unique objectives from the user-provided learning objectives document are linked to existing lessons. See `docs/learning-objective-alignment.csv`.
-- New assessments select 10 concepts from across module sections, rotating through the complete curriculum across repeated attempts. Old, partially completed assessments continue using their original questions and answers until a retry.
-- Five independent 45-question exams each contain 13 cloud concepts, 18 architecture/services and 14 management/governance questions, matching the AZ-900 target percentage bands.
-- Reclassified identity/access/security questions into their official AZ-900 area and added 18 source-based governance study questions.
-- The dashboard's knowledge-check-completion count represents distinct modules with passing checks, not the number of retries.
-- Practice exam raw percentages are labelled as CloudBridge scores rather than Microsoft certification scaled scores.
-
-**Content limitation:** New exam questions are marked for independent verification. Mapping an objective to a lesson does not prove the learner has mastered that objective; in particular, network-access configuration needs a hands-on exercise. CloudBridge is not affiliated with Microsoft and makes no certification guarantee.
-
-**Deployment:** On a computer with network access, run `npm ci`, `npm test`, `npx tsc --noEmit`, and `npm run build`. If a native binding error appears after copying `node_modules` from another operating system, remove that `node_modules` directory and run a clean installation using `npm ci`.
-
-
-## Version 1.2 — Objective-linked scenario practice (first milestone)
-
-- Added a **Scenario practice** page with 12 original applied-decision questions (four per AZ-900 domain).
-- Each question references an objective from the supplied `Learning objective.docx`, and the scenarios were authored using `Microsoft Azure.docx` as the study reference.
-- Learners choose answers, receive explanations and takeaways, and can retry. Latest results and attempt counts are saved in `cloudbridge-scenario-practice-v1`, independently of the existing lesson, quiz, and exam local-storage keys.
-- Added unit tests for scenario validation and saved-answer normalization.
-- This first milestone covers **12 of 63** mapped objectives. It is not a full objective-mastery system. Existing exam questions marked for verification are still pending review.
-- Production build was **not verified** in the development container because the uploaded dependency copy lacks Vite's native binding; install fresh dependencies on your machine with `npm ci`.
-
-### Upgrading without losing your code
-
-See [`docs/HOW-TO-UPGRADE-V1.2.md`](docs/HOW-TO-UPGRADE-V1.2.md).
-Use the incremental patch on a clean v1.1 working tree, not by overwriting your existing folder with this archive.
-
-## Version 1.3 — Objective progress and learner backups
-
-- Added a searchable **Learning objectives** screen covering all 63 distinct objectives from the uploaded study-outcomes document.
-- Separated learner self-confidence from objective-linked lesson completion and scenario performance; these signals do not assert examination readiness.
-- Added private, browser-based progress backup and restore for CloudBridge data only, with import confirmation.
-- Added dynamic question-bank review counts: 224 of 264 questions explicitly require verification; the remaining 40 are not independently certified or reviewed.
-- Existing V1.2 saved progress keys and scenario-answer schema remain unchanged.
-- Expanded automated tests to 41 passing cases; TypeScript check passed. Production Vite build still needs a clean local dependency install to verify.
-
-See `docs/V1.3-RELEASE-NOTES.md` and `docs/HOW-TO-UPGRADE-V1.3.md` for details.
-
-## CloudBridge V1.7 — Learning insights and question review
-
-Open **Learning insights** in the sidebar to review latest-per-exam performance by AZ-900 domain, recent attempts, and targeted scenario-practice links. Results are descriptive practice activity only, not validated exam predictions. Retakes do not inflate the domain chart.
-
-Run `npm run review:export` to regenerate `docs/QUESTION-REVIEW-QUEUE-V1.7.csv` from the source question bank; this does not mark any question approved. See `docs/INITIAL-MICROREVIEW-V1.7.md` for the small Microsoft Learn cross-check and its review limitations. Upgrade instructions: `docs/HOW-TO-UPGRADE-V1.7.md`.
+Azure and Microsoft product names are trademarks of the Microsoft group of companies. CloudBridge is an independent educational project.

@@ -2,8 +2,11 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-import siteConfiguration from './.figma/make/site.json'
+import siteConfiguration from './.figma/make/site.json' with { type: 'json' }
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
 
 // Vite config — https://vitejs.dev/config/
@@ -16,6 +19,8 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
+      // Keep the current 555 KB minified entry bundle below an explicit 600 KB budget.
+      chunkSizeWarningLimit: 600,
     },
     plugins: [
 react(),
@@ -27,7 +32,7 @@ react(),
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': path.resolve(projectRoot, './src'),
       },
     },
     server: {
