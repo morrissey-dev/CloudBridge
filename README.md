@@ -60,15 +60,11 @@ Automated checks can identify structural issues—such as missing explanations, 
 
 See the [AZ-900 skills alignment](docs/AZ-900-SKILLS-ALIGNMENT.md) and [question-verification roadmap](docs/QUESTION-VERIFICATION-ROADMAP.md) for the detailed crosswalk, review process, and release criteria.
 
-## Screenshots
+## Screenshots and visual QA
 
-These are browser captures of the application, not generated mock-ups or photographs of physical devices.
+The repository documents how browser screenshots are captured and reviewed. The responsive GitHub Actions workflow uploads screenshots and a machine-readable report as an artifact; download these from a workflow run rather than relying on image files that are not currently committed to the repository.
 
-![CloudBridge home and first-session guide at a 390-pixel phone viewport](docs/screenshots/390px-phone-home.png)
-
-![CloudBridge home and first-session guide at a 1366-pixel desktop viewport](docs/screenshots/1366px-desktop-home.png)
-
-For screenshot provenance and update guidance, see [Application screenshots](docs/SCREENSHOTS.md).
+See [Application screenshots](docs/SCREENSHOTS.md) and [Device and responsive QA](docs/DEVICE-QA.md) for capture details, viewport coverage, and the distinction between browser emulation and physical-device testing.
 
 ## Technology and architecture
 
